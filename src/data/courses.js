@@ -1,0 +1,68 @@
+// [제목, 목표, [할 일], 확인할 결과]
+export const TRACKS = [
+{ id: "sk", title: "스케치업 첫걸음", prog: "SketchUp", level: "입문", lessons: [
+  ["화면 돌리기와 축", "시점을 마음대로 움직인다", ["휠 누른 채 드래그 = 회전(`O`)", "`Shift` + 휠 드래그 = 이동(`H`)", "`Shift+Z` = 전체 보기", "빨강 X · 초록 Y · 파랑 Z 축을 확인"], "원하는 각도에서 원점을 볼 수 있다"],
+  ["정확한 사각형과 Push/Pull", "숫자로 방 하나 만들기", ["`R` → 원점 클릭 → `4,3` Enter", "`P` → 면 클릭 → `2.7` Enter", "`F`(Offset)로 벽 두께 `0.2`", "안쪽 면을 `P`로 내려 방 만들기"], "4×3m 방"],
+  ["그룹과 컴포넌트", "붙어버리지 않게, 함께 고치게", ["의자 모양을 만들고 전부 선택 → `G`(컴포넌트 만들기는 Make Component)", "4개 복사: `M` + `Ctrl`", "하나를 더블클릭해 수정 → 전부 바뀌는지 확인"], "한 번 고치면 4개가 바뀐다"],
+  ["문과 창 뚫기", "벽에 개구부", ["벽 면에 `R`로 창 모양", "`P`로 벽 두께만큼 밀어 관통", "`T`(Tape)로 바닥에서 0.9m 가이드선 긋고 창턱 맞추기"], "창 2개와 문 1개가 뚫린 벽"],
+  ["Follow Me", "난간·몰딩·회전체", ["경로 선을 먼저 선택", "`Follow Me` → 단면 면 클릭", "원 경로 + 옆모습 = 화병 만들기"], "난간 1개, 화병 1개"],
+  ["장면과 태그", "발표용으로 정리", ["Tags에 벽·가구·지붕 태그", "지붕 태그를 끄고 Scenes `+` 저장", "Section Plane으로 단면 장면 1개"], "클릭 한 번에 평면·단면·투시 전환"],
+  ["LayOut으로 도면", "축척 도면 1장", ["장면을 Top + Parallel Projection으로", "File → Send to LayOut", "뷰포트 Scale `1:100`, Dimension 도구로 치수"], "A3 평면도 1장"] ] },
+{ id: "bl", title: "블렌더 첫걸음", prog: "Blender", level: "입문", lessons: [
+  ["화면과 선택", "G·R·S 손에 익히기", ["휠 드래그 회전, `Shift`+휠 이동", "`G` 이동, `R` 회전, `S` 크기 → 뒤에 `X/Y/Z`와 숫자", "`Numpad 7/1/3` 평면·정면·측면"], "큐브를 X 5m 옮기고 Z 45° 회전"],
+  ["Edit Mode 기본", "점·선·면 편집", ["`Tab`으로 Edit Mode, `1/2/3`로 점·선·면", "`E` 돌출, `I` Inset, `Ctrl+R` 루프컷, `Ctrl+B` Bevel", "큐브 하나로 집 매스 만들기"], "박공지붕 집"],
+  ["Modifier 3총사", "원본을 살려두고 변형", ["**Array**로 루버 20개", "**Mirror**로 좌우 대칭", "**Solidify**로 두께", "순서를 바꿔 결과 비교"], "숫자 하나로 루버 개수가 바뀐다"],
+  ["재질", "콘크리트·유리·나무", ["Material 탭 → New → Principled BSDF", "유리: Transmission 1, Roughness 0.02", "Shading 작업공간에서 Noise Texture → Bump"], "세 가지 재질 구"],
+  ["빛과 카메라", "건축 사진처럼", ["Sun Light 각도 조절, World에 Sky Texture", "카메라 Focal Length `28`~`35`, `Ctrl+Alt+Numpad0`", "수직선이 안 눕도록 카메라 X 회전 90° + Shift Y"], "수직이 곧은 투시 컷"],
+  ["렌더 뽑기", "첫 최종 이미지", ["Render Engine Cycles, Samples 128, Denoise", "Output 해상도 2400×1600", "`F12` → Image → Save As"], "PNG 1장"] ] },
+{ id: "draw", title: "도면과 표현", prog: "Rhino", level: "중급", lessons: [
+  ["레이어와 선굵기", "도면은 선의 위계", ["`Layer`에서 절단선·외형선·해칭 레이어", "각 레이어 Print Width 0.35 / 0.18 / 0.09", "`PrintDisplay` State=On"], "화면에서 선 굵기가 구분된다"],
+  ["단면 자르기", "건물 속 보여주기", ["`ClippingPlane`으로 잘라 보기", "`Section`으로 단면선 뽑기", "`Hatch`로 절단면 채우기"], "단면도 선"],
+  ["Make2D", "3D에서 2D 도면", ["Top 뷰에서 `Make2D` → 현재 CPlane", "보이는 선·숨은 선 레이어 분리", "평면·입면 4·단면 2 배치"], "도면 세트 선"],
+  ["치수와 글씨", "읽히는 도면", ["`Units` 확인 → 주석 스타일 1:100", "`Dim`, `Leader`, `Text`", "방 이름·면적(`Area`) 표기"], "치수 있는 평면도"],
+  ["Layout 출력", "A1 판에 배치", ["`Layout` 새로 만들기 A1", "`Detail` 뷰포트, 축척 잠금", "`Print` → PDF 벡터"], "축척이 맞는 PDF"],
+  ["다이어그램", "설명하는 그림", ["같은 아이소 시점을 `NamedView`로 저장", "단계별로 레이어를 켜며 `ViewCaptureToFile`", "화살표·색 1가지만 강조"], "설계 과정 4컷"] ] },
+{ id: "param", title: "파라메트릭 설계", prog: "Grasshopper", level: "중급~고급", lessons: [
+  ["데이터와 와이어", "슬라이더로 형태 바꾸기", ["`Number Slider` → `Circle` 반지름", "`Divide Curve` → 점 확인", "`Panel`로 값 들여다보기"], "슬라이더에 원이 따라 변함"],
+  ["Series와 Range", "층을 쌓는 규칙", ["`Series`로 층 높이", "`Range` + `Graph Mapper`로 점점 변하는 값", "층마다 `Scale`"], "가운데가 부푼 탑"],
+  ["어트랙터", "점에 반응하는 입면", ["`Divide Surface`로 격자", "`Distance` → `Remap Numbers`", "창 크기에 연결"], "점 가까이에서 창이 커짐"],
+  ["데이터 트리", "가장 많이 막히는 곳", ["`Param Viewer`로 구조 확인", "`Flatten` / `Graft` / `Flip Matrix` 차이 실험", "`Loft`가 이상하면 Graft 여부부터"], "트리 경로를 읽을 수 있다"],
+  ["곡면 패널", "Morph로 유닛 깔기", ["유닛 1개 만들고 `Bounding Box`", "`Divide Domain²` → `Surface Box`", "`Box Morph`"], "곡면 위 반복 패널"],
+  ["평탄화 검사", "만들 수 있는 형태인가", ["패널 네 점의 평면과의 거리 계산", "`Gradient`로 색 표시", "삼각 분할과 비교"], "휘어진 패널이 빨갛게 보임"],
+  ["블렌더 Geometry Nodes", "같은 사고를 블렌더에서", ["`Distribute Points on Faces` → `Instance on Points`", "`Math`로 높이에 따라 크기", "Group Input에 슬라이더 노출"], "숫자로 조절되는 루버"] ] },
+{ id: "render", title: "렌더와 영상", prog: "Blender · D5", level: "중급~고급", lessons: [
+  ["구도", "건축 사진의 기본", ["눈높이 1.6m, 1점·2점 투시", "화면을 3등분해 건물 배치", "전경·중경·원경 넣기"], "썸네일 6컷 비교"],
+  ["스케일 요소", "크기가 느껴지게", ["1.7m 사람 3명", "나무·차량은 링크 복제", "바닥 재질의 반복 무늬 깨기"], "크기를 짐작할 수 있는 컷"],
+  ["시간과 날씨", "분위기 3종", ["Sun 고도 10°·35°·65° 비교", "흐린 날: HDRI, 그림자 부드럽게", "야간: 실내 Emission"], "같은 시점 3장"],
+  ["카메라 무빙", "10초 건축 영상", ["카메라에 `I` 키프레임 2개", "Bezier로 천천히 출발·정지", "24fps, 240프레임"], "흔들림 없는 돌리 샷"],
+  ["후보정", "마지막 10%", ["Compositor에서 Exposure·Color Balance", "Mist Pass로 원경 흐리기", "원본과 나란히 비교"], "보정 전후 2장"],
+  ["판넬 구성", "렌더를 설명과 묶기", ["대표컷 1 + 다이어그램 4 + 도면", "글꼴 2단계, 색 1가지", "3m 거리에서 읽히는지 출력 확인"], "A1 판넬 초안"] ] },
+{ id: "make", title: "모형 제작", prog: "Rhino", level: "중급~고급", lessons: [
+  ["축척 정하기", "1:200 / 1:500 감각", ["대지와 판 크기로 축척 계산", "`Scale`로 복사본 축소", "1mm 이하로 얇아지는 부재 확인"], "축척표 1장"],
+  ["레이저 컷 도면", "판재 전개", ["`UnrollSrf`·`ExtractSrf`로 면 분리", "판 위에 2mm 간격 배치", "자르기(빨강)·새기기(파랑) 레이어"], "DXF 파일"],
+  ["등고선 모형", "지형 적층", ["`Contour` 간격 = 판 두께 × 축척", "각 등고에 번호 새기기", "접착 안내선 포함"], "층별 조각"],
+  ["3D 프린트 검사", "출력 실패 막기", ["`Check`·`ShowEdges`로 열린 모서리 0", "벽 두께 1.2mm 이상", "`MeshRepair` 후 STL"], "닫힌 STL"],
+  ["분할 출력", "큰 모형 나누기", ["`Split`으로 빌드 크기에 맞춰 분할", "끼움 핀 0.2mm 공차", "서포트 적은 방향으로 눕히기"], "조립되는 조각"] ] },
+{ id: "pro", title: "현업 실전", prog: "전체", level: "고급", lessons: [
+  ["파일 정리 규칙", "남이 열어도 이해되게", ["레이어 `분야_요소` 이름", "블록·컴포넌트로 반복 요소", "원점·단위 통일, `Purge`"], "정리 체크리스트 통과"],
+  ["면적표", "설계의 숫자", ["층별 바닥선 `Area`", "건폐율·용적률 계산", "대안 3개 비교표"], "면적표 1장"],
+  ["프로그램 오가기", "손실 없이 넘기기", ["NURBS는 3dm/STEP, 메시는 FBX/OBJ", "단위·축(Z-up) 확인", "세모의 보내기는 형태 확인용(메시)"], "세 프로그램에서 같은 크기"],
+  ["BIM 입문", "형태에서 정보로", ["Revit·Archicad의 벽·슬래브·패밀리 개념", "매스를 참조해 벽 생성", "일람표 1개"], "BIM이 무엇인지 설명할 수 있다"],
+  ["포트폴리오", "취업용 정리", ["프로젝트당 문제→아이디어→결과 순서", "과정 모형·스크립트 화면 포함", "15쪽 안쪽, PDF 10MB 이하"], "PDF 초안"],
+  ["마감 관리", "실무의 속도", ["산출물 목록과 시간 배분", "렌더는 밤에, 저해상 먼저", "버전 이름 `날짜_내용`"], "일정표"] ] },
+];
+export const LINKS = [
+  ["Rhino 공식 학습 (McNeel)", "https://www.rhino3d.com/learn/", "Rhino"],
+  ["McNeel 사용 설명서", "https://docs.mcneel.com/", "Rhino"],
+  ["Food4Rhino 플러그인", "https://www.food4rhino.com/", "Rhino"],
+  ["Blender 공식 매뉴얼", "https://docs.blender.org/manual/en/latest/", "Blender"],
+  ["Blender Studio 강의", "https://studio.blender.org/", "Blender"],
+  ["Blender 튜토리얼 모음", "https://www.blender.org/support/tutorials/", "Blender"],
+  ["SketchUp 도움말", "https://help.sketchup.com/en", "SketchUp"],
+  ["SketchUp Campus (무료 강좌)", "https://learn.sketchup.com/", "SketchUp"],
+  ["Poly Haven (무료 HDRI·재질)", "https://polyhaven.com/", "소스"],
+  ["ambientCG (CC0 재질)", "https://ambientcg.com/", "소스"],
+  ["ArchDaily (사례 연구)", "https://www.archdaily.com/", "사례"],
+  ["브이월드 (국내 3D 지형)", "https://www.vworld.kr/", "대지"],
+  ["Ladybug Tools (일사·환경 분석)", "https://www.ladybug.tools/", "분석"],
+];
