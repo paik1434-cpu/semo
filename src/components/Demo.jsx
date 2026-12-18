@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react";
-import { DEMOS } from "@/data/demos";
+import { DEMOS } from "@/data/demos"; import { DEMOS2 } from "@/data/demos2";
+const ALL = { ...DEMOS, ...DEMOS2 };
 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -7,7 +8,7 @@ const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-
 const phase = t => t < .1 ? 0 : t < .72 ? ease((t - .1) / .62) : 1;
 
 export default function Demo({ name, color = "#ff7a45", play = true, still = false, dur = 4200, className = "", label = true, seed = 0 }) {
-  const uid = useId().replace(/\W/g, ""), fn = DEMOS[name];
+  const uid = useId().replace(/\W/g, ""), fn = ALL[name];
   const [t, setT] = useState(still ? .9 : 0);
   const [run, setRun] = useState(0);
   useEffect(() => {

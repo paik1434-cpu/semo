@@ -1,13 +1,13 @@
 // 명령어별 동작 애니메이션. 각 함수는 진행도 p(0→1)를 받아 SVG 조각을 돌려준다. 화면 크기 200 x 140.
-const L = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (p, a, b) => cl((p - a) / (b - a));
-const iso = (x, y, z = 0) => [100 + (x - y) * .866, 104 + (x + y) * .5 - z];
-const pts = a => a.map(q => q.join(",")).join(" ");
-const dot = (x, y, r, c) => <circle cx={x} cy={y} r={r} fill={c} stroke="none" />;
-const txt = (x, y, s, c, size = 13, anchor = "middle") => <text x={x} y={y} fill={c} stroke="none" fontSize={size} fontWeight="700" textAnchor={anchor} fontFamily="Pretendard Variable, sans-serif">{s}</text>;
-const trail = (P, p) => { const m = P.length - 1, f = p * m, i = Math.min(m - 1, Math.floor(f)), t = f - i, out = P.slice(0, i + 1); out.push([L(P[i][0], P[i + 1][0], t), L(P[i][1], P[i + 1][1], t)]); return out };
-const arrow = (x1, y1, x2, y2, c, w = 2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7; return <g stroke={c} strokeWidth={w}><line x1={x1} y1={y1} x2={x2} y2={y2} /><polyline points={pts([[x2 - h * Math.cos(a - .5), y2 - h * Math.sin(a - .5)], [x2, y2], [x2 - h * Math.cos(a + .5), y2 - h * Math.sin(a + .5)]])} /></g> };
+export const L = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (p, a, b) => cl((p - a) / (b - a));
+export const iso = (x, y, z = 0) => [100 + (x - y) * .866, 104 + (x + y) * .5 - z];
+export const pts = a => a.map(q => q.join(",")).join(" ");
+export const dot = (x, y, r, c) => <circle cx={x} cy={y} r={r} fill={c} stroke="none" />;
+export const txt = (x, y, s, c, size = 13, anchor = "middle") => <text x={x} y={y} fill={c} stroke="none" fontSize={size} fontWeight="700" textAnchor={anchor} fontFamily="Pretendard Variable, sans-serif">{s}</text>;
+export const trail = (P, p) => { const m = P.length - 1, f = p * m, i = Math.min(m - 1, Math.floor(f)), t = f - i, out = P.slice(0, i + 1); out.push([L(P[i][0], P[i + 1][0], t), L(P[i][1], P[i + 1][1], t)]); return out };
+export const arrow = (x1, y1, x2, y2, c, w = 2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7; return <g stroke={c} strokeWidth={w}><line x1={x1} y1={y1} x2={x2} y2={y2} /><polyline points={pts([[x2 - h * Math.cos(a - .5), y2 - h * Math.sin(a - .5)], [x2, y2], [x2 - h * Math.cos(a + .5), y2 - h * Math.sin(a + .5)]])} /></g> };
 // 입체 상자 (등각 투영). acc 가 true 면 강조색
-const Box = ({ x, y, z = 0, w, d, h, K, acc = true, o = 1, fo = 1 }) => {
+export const Box = ({ x, y, z = 0, w, d, h, K, acc = true, o = 1, fo = 1 }) => {
   const P = (a, b, c) => iso(a, b, c), f = [.9, .6, .38], col = acc ? K.a : "#ffffff", fs = acc ? f : [.26, .14, .07];
   return <g opacity={o}>
     <polygon points={pts([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)])} fill={col} fillOpacity={fs[1] * fo} />
@@ -15,7 +15,7 @@ const Box = ({ x, y, z = 0, w, d, h, K, acc = true, o = 1, fo = 1 }) => {
     <polygon points={pts([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)])} fill={col} fillOpacity={fs[0] * fo} />
   </g>;
 };
-const sq = (x, y, s, c, fo = 0, sw = 2) => <rect x={x} y={y} width={s} height={s} rx="2" stroke={c} strokeWidth={sw} fill={c} fillOpacity={fo} />;
+export const sq = (x, y, s, c, fo = 0, sw = 2) => <rect x={x} y={y} width={s} height={s} rx="2" stroke={c} strokeWidth={sw} fill={c} fillOpacity={fo} />;
 
 export const DEMOS = {
   "선 긋기": (p, K) => { const x = L(30, 170, p), y = L(105, 40, p); return <>{dot(30, 105, 4.5, K.ink)}<line x1="30" y1="105" x2={x} y2={y} stroke={K.a} strokeWidth="3.5" />{dot(x, y, 5, K.a)}</> },
